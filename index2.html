@@ -1,0 +1,286 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Notes Hub</title>
+<style>
+*{box-sizing:border-box}
+  body {
+    font-family: Arial, sans-serif;
+    background: #f3f0ff;
+    margin: 0;
+    padding: 0;
+    color: #292344;
+}
+
+header {
+    background: linear-gradient(135deg, #7655c9, #b18be8);
+    color: white;
+    text-align: center;
+    padding: 30px 15px;
+}
+
+button {
+    background: #7655c9;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.note {
+    background: white;
+    padding: 18px;
+    margin: 15px;
+    border-radius: 14px;
+    box-shadow: 0 3px 12px #d8d0eb;
+}
+
+h2, h3 {
+    color: #7655c9;
+}
+body{margin:0;font-family:Arial,sans-serif;background:#f5f3ff;color:#292344}
+header{background:#6c4ab6;color:white;text-align:center;padding:25px 12px}
+header h1{margin:0 0 8px}
+main{max-width:850px;margin:auto;padding:22px}
+.welcome{text-align:center;padding:20px 0}
+.subjects{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px}
+.subject{background:white;padding:24px 10px;text-align:center;border-radius:14px;box-shadow:0 3px 12px #ddd;cursor:pointer;font-weight:bold}
+.subject:active{background:#eee7ff}
+#notes{display:none;background:white;padding:20px;border-radius:14px}
+.note{padding:15px;margin:12px 0;background:#f1edff;border-radius:10px}
+button{background:#6c4ab6;color:white;border:0;border-radius:8px;padding:11px 18px;cursor:pointer}
+footer{text-align:center;padding:20px;color:#777}
+</style>
+</head>
+<body>
+<header>
+<h1>Student Notes Hub</h1>
+<p>Share Notes, Learn Together</p>
+</header>
+<main>
+<section id="home">
+<div class="welcome">
+<h2>Welcome Students!</h2>
+<p>Choose your subject to explore notes.</p>
+</div>
+<div class="subjects">
+<div class="subject" onclick="openNotes('PPS')">💻<p>PPS</p></div>
+<div class="subject" onclick="openNotes('Mathematics')">📐<p>Mathematics</p></div>
+<div class="subject" onclick="openNotes('Chemistry')">🧪<p>Chemistry</p></div>
+<div class="subject" onclick="openNotes('Mechanics')">⚙️<p>Mechanics</p></div>
+<div class="subject" onclick="openNotes('Communication')">📚<p>Communication</p></div>
+</div>
+</section>
+
+<section id="notes">
+<button onclick="goBack()">← Back to Home</button>
+<h2 id="subjectTitle"></h2>
+<p>Notes for this subject will be added here.</p>
+<div id="noteList"></div>
+</section>
+</main>
+<footer>Student Notes Hub © 2026</footer>
+<script>
+function openNotes(subject){
+document.getElementById("home").style.display="none";
+document.getElementById("notes").style.display="block";
+document.getElementById("subjectTitle").innerText=subject+" Notes";
+
+let content = "";
+
+if(subject === "Mathematics"){
+content = `
+<div class="note">
+<h3>1. Matrices</h3>
+<p><b>Definition:</b> A matrix is a rectangular arrangement of numbers in rows and columns.</p>
+<p><b>Example:</b> A = [[1, 2], [3, 4]]</p>
+<p><b>Types of Matrices:</b></p>
+<p>1. Row Matrix – Has only one row.</p>
+<p>2. Column Matrix – Has only one column.</p>
+<p>3. Square Matrix – Number of rows equals columns.</p>
+<p>4. Zero Matrix – All elements are zero.</p>
+<p><b>Uses:</b> Matrices are used in engineering, computer graphics and solving equations.</p>
+</div>
+
+<div class="note">
+<h3>2. Differentiation</h3>
+<p><b>Definition:</b> Differentiation finds the rate of change of a function.</p>
+<p><b>Formula:</b> d/dx (xⁿ) = nxⁿ⁻¹</p>
+<p><b>Example:</b> If y = x³, then dy/dx = 3x².</p>
+<p><b>Uses:</b> It is used to calculate velocity, acceleration and rates of change.</p>
+</div>
+
+<div class="note">
+<h3>3. Integration</h3>
+<p><b>Definition:</b> Integration is the reverse process of differentiation.</p>
+<p><b>Formula:</b> ∫xⁿ dx = xⁿ⁺¹/(n+1) + C</p>
+<p><b>Example:</b> ∫x² dx = x³/3 + C</p>
+<p><b>Uses:</b> Integration is used to find areas and accumulated quantities.</p>
+</div>
+
+<div class="note">
+<h3>4. Differential Equations</h3>
+<p><b>Definition:</b> A differential equation contains derivatives of an unknown function.</p>
+<p><b>Example:</b> dy/dx = 2x</p>
+<p><b>Solution:</b> y = x² + C</p>
+<p><b>Applications:</b> Used in engineering, physics and mathematical modelling.</p>
+</div>`;
+}
+    else if(subject === "Mechanics"){
+content = `
+<div class="note">
+<h3>1. System of Forces</h3>
+<p><b>Definition:</b> A system of forces is a group of two or more forces acting on a body.</p>
+<p><b>Types:</b> Collinear, concurrent, parallel and coplanar forces.</p>
+<p><b>Resultant Force:</b> A single force that produces the same effect as all the forces acting together.</p>
+<p><b>Applications:</b> Used in structural and mechanical engineering.</p>
+</div>
+
+<div class="note">
+<h3>2. Moment of Force</h3>
+<p><b>Definition:</b> Moment of force is the turning effect of a force about a point or axis.</p>
+<p><b>Formula:</b> Moment = Force × Perpendicular Distance</p>
+<p><b>SI Unit:</b> Newton metre (N m).</p>
+<p><b>Example:</b> Opening a door by pushing its handle.</p>
+</div>
+
+<div class="note">
+<h3>3. Friction</h3>
+<p><b>Definition:</b> Friction is the force that opposes relative motion between two surfaces in contact.</p>
+<p><b>Types:</b> Static friction, limiting friction and kinetic friction.</p>
+<p><b>Advantages:</b> Helps us walk and allows vehicles to stop.</p>
+<p><b>Disadvantages:</b> Causes wear and energy loss.</p>
+</div>
+
+<div class="note">
+<h3>4. Equilibrium</h3>
+<p><b>Definition:</b> A body is in equilibrium when the resultant force and resultant moment are zero.</p>
+<p><b>Conditions:</b></p>
+<p>1. Sum of horizontal forces = 0</p>
+<p>2. Sum of vertical forces = 0</p>
+<p>3. Sum of moments = 0</p>
+<p><b>Applications:</b> Used in analysing bridges, beams and structures.</p>
+</div>`;
+}
+      else if(subject === "Chemistry"){
+content = `
+<div class="note">
+<h3>1. Water Treatment</h3>
+<p>Water treatment is the process of removing impurities from water.</p>
+<p><b>Methods:</b> Sedimentation, filtration and disinfection.</p>
+<p><b>Importance:</b> It makes water safe for domestic and industrial use.</p>
+</div>
+
+<div class="note">
+<h3>2. Fuels</h3>
+<p>Fuels are substances that produce heat energy during combustion.</p>
+<p><b>Types:</b> Solid, liquid and gaseous fuels.</p>
+<p><b>Examples:</b> Coal, petrol and natural gas.</p>
+</div>
+
+<div class="note">
+<h3>3. Polymers</h3>
+<p>Polymers are large molecules made up of repeating units called monomers.</p>
+<p><b>Types:</b> Natural and synthetic polymers.</p>
+<p><b>Examples:</b> Rubber, PVC and nylon.</p>
+</div>
+
+<div class="note">
+<h3>4. Engineering Materials</h3>
+<p>Engineering materials are used to manufacture machines, tools and structures.</p>
+<p><b>Types:</b> Metals, polymers, ceramics and composites.</p>
+</div>`;
+}
+      else if(subject === "Communication"){
+content = `
+<div class="note">
+<h3>1. Communication Process</h3>
+<p><b>Definition:</b> Communication is the process of exchanging information, ideas and feelings between two or more people.</p>
+<p><b>Elements of Communication:</b></p>
+<p>1. Sender – The person who sends the message.</p>
+<p>2. Message – The information being shared.</p>
+<p>3. Encoding – Converting ideas into words or symbols.</p>
+<p>4. Channel – The medium used to send the message.</p>
+<p>5. Receiver – The person who receives the message.</p>
+<p>6. Feedback – The response given by the receiver.</p>
+</div>
+
+<div class="note">
+<h3>2. Types of Communication</h3>
+<p><b>1. Verbal Communication:</b> Communication through spoken words.</p>
+<p><b>2. Non-verbal Communication:</b> Communication through gestures, facial expressions and body language.</p>
+<p><b>3. Written Communication:</b> Communication through letters, emails and reports.</p>
+<p><b>4. Visual Communication:</b> Communication through charts, graphs and images.</p>
+<p><b>Importance:</b> Helps people share information and understand each other.</p>
+</div>
+
+<div class="note">
+<h3>3. Barriers to Communication</h3>
+<p><b>Definition:</b> Barriers are obstacles that prevent effective communication.</p>
+<p><b>Types:</b></p>
+<p>1. Physical Barriers – Noise and distance.</p>
+<p>2. Language Barriers – Different languages or difficult words.</p>
+<p>3. Psychological Barriers – Stress and lack of confidence.</p>
+<p>4. Cultural Barriers – Differences in beliefs and customs.</p>
+<p><b>Solutions:</b> Use simple language, listen carefully and ask for feedback.</p>
+</div>
+
+<div class="note">
+<h3>4. Presentation Skills</h3>
+<p><b>Definition:</b> Presentation skills are the abilities needed to explain information clearly to an audience.</p>
+<p><b>Important Skills:</b></p>
+<p>1. Proper planning and preparation.</p>
+<p>2. Clear and confident speaking.</p>
+<p>3. Maintaining eye contact.</p>
+<p>4. Using suitable visual aids.</p>
+<p>5. Managing time effectively.</p>
+<p><b>Conclusion:</b> Good presentation skills improve confidence and communication.</p>
+</div>`;
+}
+        else if(subject === "PPS"){
+content = `
+<div class="note">
+<h3>1. Introduction to C Programming</h3>
+<p>C is a general-purpose, procedural programming language developed by Dennis Ritchie.</p>
+<p><b>Features:</b> Simple, fast, portable and structured.</p>
+<p><b>Applications:</b> Operating systems, embedded systems and software development.</p>
+</div>
+
+<div class="note">
+<h3>2. Variables and Constants</h3>
+<p>A variable is a named memory location used to store data.</p>
+<p><b>Example:</b> int age = 18;</p>
+<p>A constant is a value that does not change during program execution.</p>
+</div>
+
+<div class="note">
+<h3>3. Data Types in C</h3>
+<p>Data types specify the type of data a variable can store.</p>
+<p><b>Basic types:</b> int, char, float and double.</p>
+<p><b>Example:</b> float marks = 85.5;</p>
+</div>
+
+<div class="note">
+<h3>4. Control Statements</h3>
+<p>Control statements control the flow of program execution.</p>
+<p><b>Types:</b> if, if-else, switch, for, while and do-while.</p>
+<p><b>Example:</b> if (a > b) { printf("A is greater"); }</p>
+</div>`;
+}
+else {
+content = '<div class="note"><h3>'+subject+' Notes</h3><p>Notes will be added here.</p></div>';
+}
+
+document.getElementById("noteList").innerHTML=content;
+}
+function goBack(){
+document.getElementById("notes").style.display="none";
+document.getElementById("home").style.display="block";
+}
+</script>
+</body>
+</html>
